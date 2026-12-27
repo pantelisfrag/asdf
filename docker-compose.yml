@@ -1,0 +1,23 @@
+services:
+  coordinator:
+    build: .
+    image: motors
+    command: python coordinator.py
+
+  motor1:
+    image: motors
+    command: python worker.py
+    environment: { MOTOR_ID: motor1, RPM: 1500, FAULT: none }
+    depends_on: [coordinator]
+
+  motor2:
+    image: motors
+    command: python worker.py
+    environment: { MOTOR_ID: motor2, RPM: 1500, FAULT: outer }
+    depends_on: [coordinator]
+
+  motor3:
+    image: motors
+    command: python worker.py
+    environment: { MOTOR_ID: motor3, RPM: 1800, FAULT: unbalance }
+    depends_on: [coordinator]
