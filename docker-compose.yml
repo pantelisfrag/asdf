@@ -3,6 +3,8 @@ services:
     build: .
     image: motors
     command: python coordinator.py
+    volumes:
+      - ./results:/app/results
 
   motor1:
     image: motors

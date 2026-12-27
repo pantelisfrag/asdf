@@ -1,5 +1,6 @@
 """Κεντρικός κόμβος: δέχεται heartbeats και δείχνει την κατάσταση κάθε μοτέρ."""
 import json
+import os
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -7,6 +8,16 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 TIMEOUT = 10  # δευτερόλεπτα χωρίς heartbeat = DOWN
 motors = {}
 lock = threading.Lock()
+
+# Ένα καινούργιο αρχείο για κάθε τρέξιμο
+os.makedirs("results", exist_ok=True)
+LOG = os.path.join("results", time.strftime("run_%Y-%m-%d_%H-%M-%S.txt"))
+
+
+def report(line):
+    print(line)
+    with open(LOG, "a", encoding="utf-8") as f:
+        f.write(line + "\n")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -28,15 +39,15 @@ class Handler(BaseHTTPRequestHandler):
 def monitor():
     while True:
         time.sleep(5)
-        print("-" * 50)
+        report(time.strftime("----- %H:%M:%S " + "-" * 35))
         with lock:
             for name, m in sorted(motors.items()):
                 if time.time() - m["seen"] > TIMEOUT:
-                    print(f"{name}: DOWN (δεν στέλνει)")
+                    report(f"{name}: DOWN (δεν στέλνει)")
                 elif m["ok"]:
-                    print(f"{name}: OK")
+                    report(f"{name}: OK")
                 else:
-                    print(f"{name}: ΠΡΟΒΛΗΜΑ -> {', '.join(m['problems'])}")
+                    report(f"{name}: ΠΡΟΒΛΗΜΑ -> {', '.join(m['problems'])}")
 
 
 threading.Thread(target=monitor, daemon=True).start()
