@@ -21,3 +21,21 @@ services:
     command: python worker.py
     environment: { MOTOR_ID: motor3, RPM: 1800, FAULT: unbalance }
     depends_on: [coordinator]
+
+  motor4:
+    image: motors
+    command: python worker.py
+    environment: { MOTOR_ID: motor4, RPM: 1500, FAULT: inner }
+    depends_on: [coordinator]
+
+  motor5:
+    image: motors
+    command: python worker.py
+    environment: { MOTOR_ID: motor5, RPM: 3000, FAULT: none }
+    depends_on: [coordinator]
+
+  motor6:
+    image: motors
+    command: python worker.py
+    environment: { MOTOR_ID: motor6, RPM: 1200, FAULT: outer }
+    depends_on: [coordinator]
