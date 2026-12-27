@@ -89,4 +89,4 @@ while True:
     send(message)
     last = problems
     beats += 1
-    time.sleep(3)
+    time.sleep(float(os.getenv("INTERVAL", "0.5")))
