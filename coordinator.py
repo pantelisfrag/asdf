@@ -38,7 +38,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def monitor():
     while True:
-        time.sleep(float(os.getenv("REPORT_EVERY", "0.5")))
+        time.sleep(float(os.getenv("REPORT_EVERY", "0.1")))
         report(time.strftime("----- %H:%M:%S " + "-" * 35))
         with lock:
             for name, m in sorted(motors.items()):
